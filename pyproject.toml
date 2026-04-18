@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloud-security-auditor"
+version = "1.0.0"
+description = "Automated security audit tool for AWS configurations"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+
+dependencies = [
+    "boto3>=1.28.0",
+    "botocore>=1.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "moto[all]>=5.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+    "boto3-stubs[essential]>=1.28.0",
+]
+
+[project.scripts]
+cloud-auditor = "cloud_auditor.__main__:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+disallow_untyped_defs = true
